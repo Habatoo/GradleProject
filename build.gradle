@@ -1,19 +1,16 @@
 plugins {
-    id 'java'
+    id 'com.dorongold.task-tree' version '2.1.1'
 }
 
-group = 'org.example'
-version = '1.0-SNAPSHOT'
-
-repositories {
-    mavenCentral()
+allprojects {
+    group = 'io.github.habatoo'
+    version = '1.0-SNAPSHOT'
+    repositories {
+        mavenCentral() // Указываем репозиторий для зависимостей
+    }
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
-}
-
-test {
-    useJUnitPlatform()
+//Конфигурации дочерних модулей. К корневому не применяются
+subprojects {
+    apply plugin: 'java'
 }

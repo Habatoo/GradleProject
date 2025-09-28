@@ -1,2 +1,4 @@
 rootProject.name = 'GradleProject'
-
+include 'api'
+include 'service'
+include 'client'
